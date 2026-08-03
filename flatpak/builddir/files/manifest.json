@@ -1,0 +1,47 @@
+{
+  "id" : "org.k6eq.AprsMessenger",
+  "runtime" : "org.gnome.Platform",
+  "runtime-version" : "50",
+  "runtime-commit" : "de3b0b88d9e931daa384fe5444690c68496fa770ddc30e9e14df7bdecc9a4fdc",
+  "sdk" : "org.gnome.Sdk",
+  "sdk-commit" : "cdf381c206772dfa988441a405ffa9d14ac033a043c088df95e360cc351146b4",
+  "command" : "aprs-messenger",
+  "modules" : [
+    {
+      "name" : "aprs-messenger",
+      "buildsystem" : "simple",
+      "sources" : [
+        {
+          "path" : "../aprs-messenger.py",
+          "type" : "file"
+        },
+        {
+          "path" : "org.k6eq.AprsMessenger.desktop",
+          "type" : "file"
+        },
+        {
+          "path" : "org.k6eq.AprsMessenger.svg",
+          "type" : "file"
+        },
+        {
+          "path" : "org.k6eq.AprsMessenger.metainfo.xml",
+          "type" : "file"
+        }
+      ],
+      "build-commands" : [
+        "install -Dm755 aprs-messenger.py /app/bin/aprs-messenger",
+        "install -Dm644 org.k6eq.AprsMessenger.desktop /app/share/applications/org.k6eq.AprsMessenger.desktop",
+        "install -Dm644 org.k6eq.AprsMessenger.svg /app/share/icons/hicolor/scalable/apps/org.k6eq.AprsMessenger.svg",
+        "install -Dm644 org.k6eq.AprsMessenger.metainfo.xml /app/share/metainfo/org.k6eq.AprsMessenger.metainfo.xml"
+      ]
+    }
+  ],
+  "finish-args" : [
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--share=ipc",
+    "--share=network",
+    "--device=dri"
+  ],
+  "source-date-epoch" : 1785722520
+}

@@ -1,0 +1,37 @@
+app-id: org.k6eq.AprsMessenger
+# GNOME 48 went EOL March 2026; GNOME 50 is current as of this writing.
+# Verify before building: flatpak remote-ls flathub | grep org.gnome.Platform
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: aprs-messenger
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  # KISS TCP and APRS-IS are both network connections - required for the
+  # app to function at all, not optional.
+  - --share=network
+  - --device=dri
+
+modules:
+  - name: aprs-messenger
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 aprs-messenger.py /app/bin/aprs-messenger
+      - install -Dm644 org.k6eq.AprsMessenger.desktop
+          /app/share/applications/org.k6eq.AprsMessenger.desktop
+      - install -Dm644 org.k6eq.AprsMessenger.svg
+          /app/share/icons/hicolor/scalable/apps/org.k6eq.AprsMessenger.svg
+      - install -Dm644 org.k6eq.AprsMessenger.metainfo.xml
+          /app/share/metainfo/org.k6eq.AprsMessenger.metainfo.xml
+    sources:
+      - type: file
+        path: ../aprs-messenger.py
+      - type: file
+        path: org.k6eq.AprsMessenger.desktop
+      - type: file
+        path: org.k6eq.AprsMessenger.svg
+      - type: file
+        path: org.k6eq.AprsMessenger.metainfo.xml

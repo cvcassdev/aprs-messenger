@@ -1,0 +1,7 @@
+<svg width="128" height="128" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="20" width="640" height="640" rx="140" fill="#1b4f72"/>
+<path d="M180 470 L150 545 L260 470 Z" fill="#ffffff"/>
+<rect x="100" y="130" width="480" height="340" rx="60" fill="#ffffff"/>
+<text x="340" y="290" text-anchor="middle" font-size="90" font-weight="700" font-family="sans-serif" fill="#1b4f72">APRS</text>
+<text x="340" y="360" text-anchor="middle" font-size="48" font-weight="500" font-family="sans-serif" fill="#1b4f72">Messenger</text>
+</svg>
