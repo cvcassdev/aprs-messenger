@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=APRS Messenger
-Comment=Two-pane APRS messaging client (KISS TCP / APRS-IS)
-Exec=aprs-messenger
-Icon=org.k6eq.AprsMessenger
-Terminal=false
-Categories=Network;HamRadio;
-StartupWMClass=org.k6eq.AprsMessenger
